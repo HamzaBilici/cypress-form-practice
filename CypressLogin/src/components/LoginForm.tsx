@@ -1,4 +1,4 @@
-import { Form, FormGroup, Input, Label, Button ,FormFeedback} from "reactstrap";
+import { Form, FormGroup, Input, Label, Button } from "reactstrap";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -6,17 +6,9 @@ function LoginForm() {
   const formDataInit = {
     email: "",
     password: "",
-    terms: "",
+    terms: "false",
   };
-    const errorDataInit = {
-    email: true,
-    password: true,
-    terms: true,
-  };
-
-
   const [formData, setFormData] = useState(formDataInit);
-  const [errorData, setErrorData] = useState(errorDataInit);
   const [isValid, setIsValid] = useState(false);
  let navigate = useNavigate();
 
@@ -30,7 +22,7 @@ function LoginForm() {
     console.log("submit");
     if (isValid) {
      
-      navigate("/login/success");
+      navigate("/");
     }
   };
   useEffect(() => {
@@ -51,7 +43,6 @@ function LoginForm() {
     setIsValid(
       Object.values(validationValues).reduce((acc,cur)=>acc&&cur,true)
     );
-    setErrorData({...errorData,email:!validationValues.email,password:!validationValues.password,terms:!validationValues.terms})
   }, [formData]);
 
   return (
@@ -65,10 +56,7 @@ function LoginForm() {
             id="email"
             name="email"
             value={formData.email}
-            invalid={errorData.email}
-            valid={!errorData.email}
           ></Input>
-          <FormFeedback invalid>***@***.*** Please use this format for your mail address within the length of 7-15 characters</FormFeedback>
         </FormGroup>
 
         <FormGroup>
@@ -79,27 +67,19 @@ function LoginForm() {
             id="password"
             name="password"
             value={formData.password}
-            invalid={errorData.password}
-            valid={!errorData.password}
           ></Input>
-                    <FormFeedback invalid>Your password have to contains atleast 1 special character,1 number ,1 upper and 1 lower case</FormFeedback>
         </FormGroup>
-        <FormGroup check>
-          
+        <FormGroup>
+          <Label for="checkbox">Terms:</Label>
           <Input
             onChange={handleChange}
             type="checkbox"
             id="checkbox"
             name="terms"
             value={formData.terms}
-            invalid={errorData.terms}
-            valid={!errorData.terms}
             //checked={formData.terms}
           ></Input>
-          <FormFeedback invalid> <Label for="checkbox">You have to accept terms</Label></FormFeedback>
-          <FormFeedback valid><Label for="checkbox">Terms:</Label></FormFeedback>
         </FormGroup>
-
         <Button disabled={!isValid}>Login</Button>
       </Form>
     </>
