@@ -60,6 +60,7 @@ function LoginForm() {
         <FormGroup>
           <Label for="email">E-Mail:</Label>
           <Input
+          data-cy="email-input"
             onChange={handleChange}
             type="email"
             id="email"
@@ -68,12 +69,13 @@ function LoginForm() {
             invalid={errorData.email}
             valid={!errorData.email}
           ></Input>
-          <FormFeedback invalid>***@***.*** Please use this format for your mail address within the length of 7-15 characters</FormFeedback>
+          <FormFeedback data-cy="error" invalid>***@***.*** Please use this format for your mail address within the length of 7-15 characters</FormFeedback>
         </FormGroup>
 
         <FormGroup>
           <Label for="password">Password:</Label>
           <Input
+          data-cy="password-input"
             onChange={handleChange}
             type="password"
             id="password"
@@ -82,11 +84,12 @@ function LoginForm() {
             invalid={errorData.password}
             valid={!errorData.password}
           ></Input>
-                    <FormFeedback invalid>Your password have to contains atleast 1 special character,1 number ,1 upper and 1 lower case</FormFeedback>
+                    <FormFeedback data-cy="error" invalid>Your password have to contains atleast 1 special character,1 number ,1 upper and 1 lower case</FormFeedback>
         </FormGroup>
         <FormGroup check>
           
           <Input
+          data-cy="terms-checkbox"
             onChange={handleChange}
             type="checkbox"
             id="checkbox"
@@ -96,11 +99,11 @@ function LoginForm() {
             valid={!errorData.terms}
             //checked={formData.terms}
           ></Input>
-          <FormFeedback invalid> <Label for="checkbox">You have to accept terms</Label></FormFeedback>
+          <FormFeedback data-cy="error" invalid> <Label for="checkbox">You have to accept terms</Label></FormFeedback>
           <FormFeedback valid><Label for="checkbox">Terms:</Label></FormFeedback>
         </FormGroup>
 
-        <Button disabled={!isValid}>Login</Button>
+        <Button data-cy="login-button" disabled={!isValid}>Login</Button>
       </Form>
     </>
   );
